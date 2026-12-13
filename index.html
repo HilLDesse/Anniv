@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf6f0" />
+  <title>Happy 3rd Anniversary, Sayangkuu — Je t'aime, ma chérie</title>
+  <meta name="description" content="Tiga tahun perjalanan cinta, tawa, dan rasa syukur bersama kamu. Happy 3rd Anniversary, ma chérie." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-locked is-gate-locked">
+  <!-- Ambient Background Song -->
+  <audio id="bg-music" src="Song/Song.mp3" preload="auto" loop></audio>
+
+  <!-- Ambient Floating Petals / Sparkles Canvas -->
+  <canvas id="petal-canvas" aria-hidden="true"></canvas>
+
+  <!-- Opening Envelope / Password & Wax Seal Overlay -->
+  <div id="envelope-overlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-labelledby="envelope-title">
+    <div class="envelope-card">
+      <div class="envelope-ornament" aria-hidden="true">✦ &nbsp; CHAPITRE TROIS &nbsp; ✦</div>
+      <p class="envelope-subtitle">Sebuah surat kecil untuk perempuan kesayanganku</p>
+      <h1 id="envelope-title" class="envelope-title">
+        Untuk Sayangkuu,<br />
+        <span>Ma Chérie</span>
+      </h1>
+
+      <form id="unlock-form" class="unlock-form" novalidate>
+        <p class="password-label">Masukkan tanggal spesial kita untuk membuka</p>
+
+        <div id="date-input-group" class="date-inputs">
+          <div class="date-field">
+            <input
+              id="pass-day"
+              class="date-input"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength="2"
+              placeholder="DD"
+              autocomplete="off"
+              aria-label="Tanggal (2 digit)"
+            />
+            <label for="pass-day" class="date-sublabel">Tanggal</label>
+          </div>
+
+          <span class="date-sep" aria-hidden="true">/</span>
+
+          <div class="date-field">
+            <input
+              id="pass-month"
+              class="date-input"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength="2"
+              placeholder="MM"
+              autocomplete="off"
+              aria-label="Bulan (2 digit)"
+            />
+            <label for="pass-month" class="date-sublabel">Bulan</label>
+          </div>
+
+          <span class="date-sep" aria-hidden="true">/</span>
+
+          <div class="date-field date-field-year">
+            <input
+              id="pass-year"
+              class="date-input"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength="4"
+              placeholder="YYYY"
+              autocomplete="off"
+              aria-label="Tahun (4 digit)"
+            />
+            <label for="pass-year" class="date-sublabel">Tahun</label>
+          </div>
+        </div>
+
+        <p id="pass-feedback" class="pass-feedback" role="status" aria-live="polite"></p>
+
+        <button id="open-letter-btn" class="wax-seal-btn" type="submit" aria-label="Buka ucapan Happy 3rd Anniversary">
+          <span class="wax-seal-ring">
+            <span class="wax-seal-inner">
+              <span class="wax-seal-num">3</span>
+              <span class="wax-seal-label">TAHUN</span>
+            </span>
+          </span>
+          <span class="wax-seal-cta">Ketuk segel untuk membuka</span>
+        </button>
+      </form>
+
+      <p class="envelope-hint">Nyalakan suara perangkatmu untuk lagu spesial kita ♪</p>
+    </div>
+  </div>
+
+  <!-- Floating Navigation & Music Control -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="#hero" class="brand-mark" aria-label="Kembali ke atas">
+        <span class="brand-num">III</span>
+        <span class="brand-text">Trois Ans d’Amour</span>
+      </a>
+
+      <nav class="topnav" aria-label="Navigasi halaman">
+        <a href="#tentang-kamu">Tentang Kamu</a>
+        <a href="#perjalanan-kita">Kenangan Kita</a>
+        <a href="#surat-cinta">Surat Untukmu</a>
+        <a href="#harapan-kita">Harapan Kita</a>
+      </nav>
+
+      <button id="music-toggle" class="music-btn" type="button" aria-pressed="false" aria-label="Putar atau jeda musik latar">
+        <span class="music-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="music-label">Musik</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy" data-reveal>
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            <span>HAPPY 3RD ANNIVERSARY · TROIS ANS</span>
+          </div>
+
+          <h2 class="hero-heading">
+            Tiga Tahun Bersama,<br />
+            <em>dan Hatiku Masih Selalu Memilih Kamu.</em>
+          </h2>
+
+          <p class="hero-lead">
+            Sayangkuu, happy anniversary ke-3 tahun yaa. Dari langkah pertama hingga seribu lebih hari yang telah kita lewati, terima kasih sudah menjadi alasan paling indah di balik setiap senyum dan rasa syukurku.
+          </p>
+
+          <div class="hero-stats" aria-label="Hitungan perjalanan tiga tahun kita">
+            <div class="stat-item">
+              <span class="stat-value">03</span>
+              <span class="stat-label">Tahun Bersama</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-value">36</span>
+              <span class="stat-label">Bulan Cerita</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-value">1.095+</span>
+              <span class="stat-label">Hari Bersyukur</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-value">∞</span>
+              <span class="stat-label">Sayang Untukmu</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#surat-cinta" class="btn btn-primary">Baca Surat Untukmu</a>
+            <a href="#perjalanan-kita" class="btn btn-ghost">Lihat Perjalanan Kita</a>
+          </div>
+        </div>
+
+        <div class="hero-showcase" data-reveal>
+          <div class="hero-arch-frame">
+            <div class="hero-photo-stack">
+              <figure class="hero-polaroid hero-polaroid-back">
+                <button
+                  type="button"
+                  class="memory-photo-btn"
+                  data-lightbox-src="Image/Awal.jpeg"
+                  data-lightbox-title="Awal Cerita Manis Kita"
+                  data-lightbox-caption=""
+                >
+                  <div class="polaroid-img-wrap">
+                    <img src="Image/Awal.jpeg" alt="Potret awal cerita manis kita" loading="eager" />
+                  </div>
+                </button>
+                <figcaption>Awal cerita manis kita</figcaption>
+              </figure>
+
+              <div class="hero-emblem" aria-hidden="true">
+                <span class="emblem-script">Ma Chérie</span>
+                <span class="emblem-sub">YEAR I · II · III</span>
+              </div>
+
+              <figure class="hero-polaroid hero-polaroid-front">
+                <button
+                  type="button"
+                  class="memory-photo-btn"
+                  data-lightbox-src="Image/Sekarang.jpeg"
+                  data-lightbox-title="Tiga Tahun &amp; Selamanya ♡"
+                  data-lightbox-caption=""
+                >
+                  <div class="polaroid-img-wrap">
+                    <img src="Image/Sekarang.jpeg" alt="Potret kebersamaan kita di tahun ketiga" loading="eager" />
+                  </div>
+                </button>
+                <figcaption>Tiga tahun &amp; selamanya ♡</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIRATION / QUALITIES SECTION -->
+    <section id="tentang-kamu" class="section qualities-section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-kicker">MENGAPA AKU BEGITU BERSYUKUR</span>
+          <h2 class="section-title">Segala Hal Tentang Kamu yang Membuatku Jatuh Cinta</h2>
+          <p class="section-desc">
+            Hebat yaa kita sayangg bisa bertahan sejauh ini. Punya pacar seperti kamu adalah salah satu anugerah terbesar yang selalu aku syukuri setiap hari.
+          </p>
+        </div>
+
+        <div class="qualities-grid">
+          <article class="quality-card" data-reveal>
+            <div class="quality-num">01</div>
+            <h3 class="quality-title">Cantik, Imut &amp; Menggemaskan</h3>
+            <p class="quality-text">
+              Senyum kamu, ekspresi lucu kamu, sampai tingkah menggemaskan kamu setiap kali kita ketemu—semuanya selalu berhasil bikin lelahku hilang seketika.
+            </p>
+          </article>
+
+          <article class="quality-card" data-reveal>
+            <div class="quality-num">02</div>
+            <h3 class="quality-title">Baik Hati &amp; Penuh Kesabaran</h3>
+            <p class="quality-text">
+              Walau kadang perilakuku pernah bikin kamu marah, kesel, sedih, atau kecewa, hati kamu begitu luas untuk tetap tinggal dan bertahan bersamaku.
+            </p>
+          </article>
+
+          <article class="quality-card" data-reveal>
+            <div class="quality-num">03</div>
+            <h3 class="quality-title">Pintar &amp; Pekerja Keras</h3>
+            <p class="quality-text">
+              Melihat cara kamu berpikir, berusaha, dan bekerja keras mengejar apa yang kamu jalani selalu bikin aku kagum dan bangga punya pacar sehebat kamu.
+            </p>
+          </article>
+
+          <article class="quality-card" data-reveal>
+            <div class="quality-num">04</div>
+            <h3 class="quality-title">Support System Terbaikku</h3>
+            <p class="quality-text">
+              Kamu selalu jadi tempat paling hangat untuk bercerita, bersandar saat hari sedang berat, dan penyemangat yang membuat hari-hariku terasa jauh lebih menyenangkan.
+            </p>
+          </article>
+
+          <article class="quality-card quality-card-wide" data-reveal>
+            <div class="quality-num">05</div>
+            <div class="quality-wide-body">
+              <h3 class="quality-title">Mengenalkanku pada Dunia yang Lebih Berwarna</h3>
+              <p class="quality-text">
+                Terima kasih yaa sayang sudah mengajakku mencoba begitu banyak hal baru—mulai dari mencicipi berbagai makanan enak, aktivitas seru yang belum pernah kucoba, jalan-jalan ke tempat baru, duduk berdua menikmati suasana cafe, dan masih banyak momen indah lainnya. Hidupku jadi jauh lebih hidup karena ada kamu.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHOTO TIMELINE SECTION: YEAR 1, YEAR 2, YEAR 3 COMING SOON -->
+    <section id="perjalanan-kita" class="section timeline-section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-kicker">ALBUM KENANGAN KITA</span>
+          <h2 class="section-title">Tiga Babak Perjalanan Cinta Kita</h2>
+          <p class="section-desc">
+            Setiap foto menyimpan cerita, tawa, dan jejak waktu bagaimana kita tumbuh bersama dari tahun ke tahun. Ketuk foto untuk melihat lebih dekat.
+          </p>
+        </div>
+
+        <!-- YEAR 1 -->
+        <div class="chapter-block" data-reveal>
+          <div class="chapter-meta">
+            <span class="chapter-badge">TAHUN PERTAMA · YEAR 01</span>
+            <h3 class="chapter-heading">Awal dari Segala Cerita &amp; Hal-Hal Baru</h3>
+            <p class="chapter-story">
+              Tahun di mana kita mulai merangkai kebiasaan bersama—duduk berdua menikmati kopi dan makanan hangat di cafe, berjalan berdampingan, saling mengenal dunia satu sama lain, dan menyadari betapa nyamannya berada di dekatmu.
+            </p>
+          </div>
+
+          <div class="chapter-gallery">
+            <figure class="memory-card">
+              <button
+                type="button"
+                class="memory-photo-btn"
+                data-lightbox-src="Image/Tahun1.1.jpg"
+                data-lightbox-title="Tahun 1 · Momen I"
+                data-lightbox-caption=""
+              >
+                <div class="memory-img-box">
+                  <img src="Image/Tahun1.1.jpg" alt="Tahun Pertama - Momen I" loading="lazy" />
+                  <span class="memory-zoom-pill">Lihat Foto</span>
+                </div>
+              </button>
+              <figcaption class="memory-caption">
+                <span class="memory-tag">Tahun 1 · Momen I</span>
+              </figcaption>
+            </figure>
+
+            <figure class="memory-card memory-card-offset">
+              <button
+                type="button"
+                class="memory-photo-btn"
+                data-lightbox-src="Image/Tahun1.2.jpg"
+                data-lightbox-title="Tahun 1 · Momen II"
+                data-lightbox-caption=""
+              >
+                <div class="memory-img-box">
+                  <img src="Image/Tahun1.2.jpg" alt="Tahun Pertama - Momen II" loading="lazy" />
+                  <span class="memory-zoom-pill">Lihat Foto</span>
+                </div>
+              </button>
+              <figcaption class="memory-caption">
+                <span class="memory-tag">Tahun 1 · Momen II</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- YEAR 2 -->
+        <div class="chapter-block chapter-block-reverse" data-reveal>
+          <div class="chapter-meta">
+            <span class="chapter-badge">TAHUN KEDUA · YEAR 02</span>
+            <h3 class="chapter-heading">Bertumbuh, Saling Menggenggam &amp; Merayakan Kita</h3>
+            <p class="chapter-story">
+              Tahun kedua mengajarkan kita arti kesabaran dan ketulusan. Dari piknik manis di bawah teduhnya pepohonan dengan lilin angka dua, hingga tawa menggemaskan di balik layar photobooth—setiap momen bersamamu makin menguatkan yakinku.
+            </p>
+          </div>
+
+          <div class="chapter-gallery">
+            <figure class="memory-card">
+              <button
+                type="button"
+                class="memory-photo-btn"
+                data-lightbox-src="Image/Tahun2.1.jpeg"
+                data-lightbox-title="Tahun 2 · Momen I"
+                data-lightbox-caption=""
+              >
+                <div class="memory-img-box">
+                  <img src="Image/Tahun2.1.jpeg" alt="Tahun Kedua - Momen I" loading="lazy" />
+                  <span class="memory-zoom-pill">Lihat Foto</span>
+                </div>
+              </button>
+              <figcaption class="memory-caption">
+                <span class="memory-tag">Tahun 2 · Momen I</span>
+              </figcaption>
+            </figure>
+
+            <figure class="memory-card memory-card-offset">
+              <button
+                type="button"
+                class="memory-photo-btn"
+                data-lightbox-src="Image/Tahun2.2.jpeg"
+                data-lightbox-title="Tahun 2 · Momen II"
+                data-lightbox-caption=""
+              >
+                <div class="memory-img-box">
+                  <img src="Image/Tahun2.2.jpeg" alt="Tahun Kedua - Momen II" loading="lazy" />
+                  <span class="memory-zoom-pill">Lihat Foto</span>
+                </div>
+              </button>
+              <figcaption class="memory-caption">
+                <span class="memory-tag">Tahun 2 · Momen II</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- YEAR 3: COMING SOON -->
+        <div class="chapter-block chapter-coming-soon" data-reveal>
+          <div class="chapter-meta">
+            <span class="chapter-badge chapter-badge-gold">TAHUN KETIGA · YEAR 03</span>
+            <h3 class="chapter-heading">Babak Ketiga yang Sedang Kita Tulis Bersama</h3>
+            <p class="chapter-story">
+              Hari ini kita membuka halaman tahun ketiga. Bingkai ini sengaja disiapkan untuk potret-potret bahagia kita selanjutnya—lebih banyak tawa, tempat baru untuk dijelajahi, dan langkah yang makin dekat menuju masa depan kita.
+            </p>
+            <div class="chapter-tags">
+              <span>Coming Soon</span>
+              <span>Babak Baru</span>
+              <span>Menuju Selamanya</span>
+            </div>
+          </div>
+
+          <div class="chapter-gallery">
+            <!-- Coming Soon Frame 3.1 -->
+            <figure class="memory-card memory-card-soon">
+              <div class="memory-img-box soon-frame">
+                <div class="soon-frame-inner">
+                  <span class="soon-ornament" aria-hidden="true">✦</span>
+                  <span class="soon-chapter">TAHUN 3 · 01</span>
+                  <h4 class="soon-title">Coming Soon</h4>
+                  <p class="soon-sub">Menanti potret manis perjalanan kita di tahun ketiga</p>
+                  <span class="soon-divider" aria-hidden="true"></span>
+                  <span class="soon-script">Our Next Memory</span>
+                </div>
+              </div>
+              <figcaption class="memory-caption">
+                <span class="memory-tag">Tahun 3 · Momen I</span>
+                <p class="memory-note">Segera terisi dengan senyum terindah kita ♡</p>
+              </figcaption>
+            </figure>
+
+            <!-- Coming Soon Frame 3.2 -->
+            <figure class="memory-card memory-card-soon memory-card-offset">
+              <div class="memory-img-box soon-frame">
+                <div class="soon-frame-inner">
+                  <span class="soon-ornament" aria-hidden="true">♡</span>
+                  <span class="soon-chapter">TAHUN 3 · 02</span>
+                  <h4 class="soon-title">Coming Soon</h4>
+                  <p class="soon-sub">Untuk cafe baru, jalan-jalan seru &amp; hari bahagia kita berikutnya</p>
+                  <span class="soon-divider" aria-hidden="true"></span>
+                  <span class="soon-script">To Be Captured</span>
+                </div>
+              </div>
+              <figcaption class="memory-caption">
+                <span class="memory-tag">Tahun 3 · Momen II</span>
+                <p class="memory-note">Kisah kita masih panjang untuk diabadikan</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOVE LETTER SECTION -->
+    <section id="surat-cinta" class="section letter-section">
+      <div class="container">
+        <div class="letter-wrapper" data-reveal>
+          <div class="letter-paper">
+            <div class="letter-corner letter-corner-tl" aria-hidden="true"></div>
+            <div class="letter-corner letter-corner-tr" aria-hidden="true"></div>
+            <div class="letter-corner letter-corner-bl" aria-hidden="true"></div>
+            <div class="letter-corner letter-corner-br" aria-hidden="true"></div>
+
+            <header class="letter-header">
+              <span class="letter-kicker">SURAT DARI LUBUK HATIKU · ANNIVERSAIRE DE 3 ANS</span>
+              <h2 class="letter-salutation">Sayangkuu,</h2>
+            </header>
+
+            <div class="letter-body">
+              <p>
+                <strong>Happy anniversary ke-3 tahun yaa, sayang.</strong> Hebat yaa kita sayangg bisa melangkah dan bertahan sampai sejauh ini—melewati hari demi hari, musim demi musim, dengan tangan yang tetap memilih untuk saling menggenggam.
+              </p>
+
+              <p>
+                Setiap kali aku melihat kamu dan mengingat semua yang sudah kita lalui, hatiku selalu penuh dengan rasa syukur. Aku benar-benar bersyukur bisa punya pacar seperti kamu: perempuan yang begitu <em>cantik, baik hati, imut, dan menggemaskan</em>, sekaligus sosok yang <em>pintar dan pekerja keras</em> yang tidak pernah berhenti membuatku bangga serta jatuh cinta berulang kali.
+              </p>
+
+              <p>
+                Sayangku, terima kasih yang sebesar-besarnya yaa sudah mau bertahan sama aku di hubungan ini. Aku sadar betul, di sepanjang perjalanan kita, ada banyak sikap dan perilakuku yang pernah bikin kamu marah, kesel, sedih, bahkan kecewa. Tapi di tengah segala kurangku, kamu tetap memilih bersabar dan memutuskan untuk terus tinggal—terus ada di hubungan ini bersamaku. Ketulusan hati kamu adalah hal paling berharga yang tidak akan pernah aku sia-siakan.
+              </p>
+
+              <p>
+                Sayang, makasih banyak yaaa sudah membuat hari-hari aku menjadi jauh lebih hangat, berwarna, dan menyenangkan. Terima kasih sudah menjadi rumah dan <em>support system</em> terbaikku di setiap keadaan, serta mengenalkan aku dengan begitu banyak hal baru yang indah—mulai dari mencicipi berbagai makanan enak, mencoba aktivitas-aktivitas seru, jalan-jalan menyusuri tempat baru, duduk santai menikmati waktu berdua di cafe, dan begitu banyak hal manis lainnya yang selalu terasa istimewa karena kulakukan bersamamu.
+              </p>
+
+              <p>
+                Sayangg, doaku masih dan akan selalu sama: semoga cinta serta hubungan kita terus dijaga, terus dikuatkan, dan bisa terus bertahan melewati segala waktu—hingga tiba saatnya nanti kita melangkah ke pelaminan dan <strong>menikah</strong>, membangun masa depan dan menua bersama.
+              </p>
+
+              <p class="letter-closing-line">
+                Aku sangat, sangat sayang sama kamu kemarin, hari ini, dan selamanya.
+              </p>
+            </div>
+
+            <footer class="letter-footer">
+              <p class="letter-french">Je t'aime, ma chérie.</p>
+              <div class="letter-signoff">
+                <span class="signoff-role">Dengan seluruh cintaku,</span>
+                <span class="signoff-heart">Selalu milikmu ♡</span>
+              </div>
+            </footer>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUTURE WISHES & INTERACTIVE CELEBRATION -->
+    <section id="harapan-kita" class="section promise-section">
+      <div class="container">
+        <div class="promise-box" data-reveal>
+          <span class="section-kicker">DOA &amp; HARAPAN KITA</span>
+          <h2 class="promise-title">Dari Tahun Ketiga, Hingga Hari Pernikahan Kita Nanti</h2>
+          <p class="promise-text">
+            Tiga tahun ini baru permulaan dari cerita panjang yang ingin kutulis bersamamu. Mari terus saling menjaga, saling memeluk dalam sabar, mencoba lebih banyak tempat dan makanan enak, sampai suatu hari kata “pacar” berubah menjadi “teman hidup selamanya”.
+          </p>
+
+          <div class="promise-milestones">
+            <div class="milestone done">
+              <span class="milestone-dot">✓</span>
+              <span class="milestone-name">Tahun ke-1</span>
+            </div>
+            <div class="milestone-connector done"></div>
+            <div class="milestone done">
+              <span class="milestone-dot">✓</span>
+              <span class="milestone-name">Tahun ke-2</span>
+            </div>
+            <div class="milestone-connector active"></div>
+            <div class="milestone current">
+              <span class="milestone-dot">3</span>
+              <span class="milestone-name">Tahun ke-3</span>
+            </div>
+            <div class="milestone-connector"></div>
+            <div class="milestone future">
+              <span class="milestone-dot">∞</span>
+              <span class="milestone-name">Menikah &amp; Selamanya</span>
+            </div>
+          </div>
+
+          <div class="celebrate-area">
+            <button id="send-love-btn" class="btn btn-primary btn-celebrate" type="button">
+              <span>Kirim Pelukan &amp; Cinta Untukmu</span>
+              <span aria-hidden="true">♡</span>
+            </button>
+            <p id="love-counter-msg" class="love-response" aria-live="polite">
+              Ketuk tombol di atas kapan pun kamu ingin tahu betapa besarnya sayangku padamu.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-french">Je t'aime, ma chérie — Joyeux 3e Anniversaire</p>
+      <p class="footer-sub">Dibuat sepenuh hati khusus untuk perempuan yang paling aku sayangi ♡</p>
+    </div>
+  </footer>
+
+  <!-- PHOTO LIGHTBOX MODAL -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightbox-title">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Tutup tampilan foto">✕</button>
+    <div class="lightbox-content">
+      <div class="lightbox-frame">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-meta">
+        <h3 id="lightbox-title" class="lightbox-title"></h3>
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
